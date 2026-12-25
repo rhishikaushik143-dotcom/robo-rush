@@ -15,9 +15,9 @@
       }
 
       main {
-        max-width: 400px;
+        max-width: 920px;
         margin: auto;
-        padding: 12px;
+        padding: 12px 16px 20px;
       }
 
       #b {
@@ -76,33 +76,365 @@
         outline: 3px solid #5cffb0;
         outline-offset: 2px;
       }
+
+      .warehouse {
+        display: grid;
+        grid-template-columns: clamp(28px, 6vw, 54px) minmax(0, 1fr) clamp(28px, 6vw, 54px);
+        align-items: stretch;
+        gap: clamp(4px, 1vw, 10px);
+        max-width: 850px;
+        margin: 8px auto 16px;
+        padding: clamp(8px, 1.8vw, 16px);
+        border: 1px solid #3d4c61;
+        border-radius: 20px;
+        background: linear-gradient(145deg, #202b3b, #18212e);
+        box-shadow: 0 14px 34px #090e16aa, inset 0 1px #ffffff12;
+      }
+
+      .rack {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-evenly;
+        gap: 5px;
+        min-width: 0;
+        padding: 4px;
+        border: 1px solid #526079;
+        border-radius: 8px;
+        background: linear-gradient(90deg, #253247, #34425a 50%, #202b3b);
+        box-shadow: inset 0 0 8px #111a27;
+      }
+
+      .rack .shelf {
+        display: block;
+        flex: 0 0 6px;
+        border-radius: 2px;
+        background: linear-gradient(#8b9bb1, #4a5a70 55%, #202a39);
+        box-shadow: 0 2px 3px #101722;
+      }
+
+      .rack .crate {
+        display: block;
+        width: 100%;
+        aspect-ratio: 1;
+        border: 2px solid #c57d18;
+        border-radius: 4px;
+        background:
+          linear-gradient(45deg, transparent 46%, #5d3b20 47% 53%, transparent 54%),
+          linear-gradient(-45deg, transparent 46%, #5d3b20 47% 53%, transparent 54%),
+          linear-gradient(135deg, #ffbd52, #bf7118);
+        box-shadow: inset 0 0 0 2px #ffd17655, 0 3px 4px #0c111a;
+      }
+
+      .floor {
+        position: relative;
+        display: flex;
+        align-items: center;
+        min-width: 0;
+        padding: clamp(12px, 2vw, 20px) 0;
+        background: repeating-linear-gradient(90deg, transparent 0 18px, #ffb62712 18px 22px, transparent 22px 40px);
+      }
+
+      .board-stage {
+        position: relative;
+        width: min(100%, 680px);
+        margin: auto;
+      }
+
+      #b {
+        background-color: #3a4755;
+        background-image:
+          linear-gradient(to right, #d7dce315 1px, transparent 1px),
+          linear-gradient(to bottom, #d7dce315 1px, transparent 1px),
+          linear-gradient(140deg, #4b5968, #354351);
+        background-size:
+          calc(100% / var(--board-size)) calc(100% / var(--board-size)),
+          calc(100% / var(--board-size)) calc(100% / var(--board-size)),
+          100% 100%;
+        border: 2px solid #718092;
+        border-radius: 10px;
+        box-shadow: 0 0 0 3px #101722, 0 9px 20px #080d14aa, inset 0 0 22px #151e2b88;
+      }
+
+      #b::before {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        background:
+          repeating-linear-gradient(to bottom, #ffb6279c 0 9px, transparent 9px 18px) 22% 0 / 3px 100% no-repeat,
+          repeating-linear-gradient(to bottom, #ffb6279c 0 9px, transparent 9px 18px) 78% 0 / 3px 100% no-repeat;
+        content: "";
+        opacity: 0.62;
+        pointer-events: none;
+      }
+
+      .exit-gate {
+        position: absolute;
+        z-index: 3;
+        border: 2px solid #5cffb0;
+        border-radius: 999px;
+        background: #5cffb033;
+        box-shadow: 0 0 7px #5cffb0, 0 0 16px #5cffb077;
+        animation: gate-pulse 2s ease-in-out infinite;
+        pointer-events: none;
+      }
+
+      .gate-top,
+      .gate-bottom {
+        left: 39%;
+        width: 22%;
+        height: 7px;
+      }
+
+      .gate-top {
+        top: 5px;
+        transform: translateY(-50%);
+      }
+
+      .gate-bottom {
+        bottom: 5px;
+        transform: translateY(50%);
+      }
+
+      .gate-left,
+      .gate-right {
+        top: 39%;
+        width: 7px;
+        height: 22%;
+      }
+
+      .gate-left {
+        left: 5px;
+        transform: translateX(-50%);
+      }
+
+      .gate-right {
+        right: 5px;
+        transform: translateX(50%);
+      }
+
+      .combo-counter {
+        position: absolute;
+        top: 11px;
+        right: 11px;
+        z-index: 5;
+        padding: 6px 10px;
+        border: 1px solid #ffb627;
+        border-radius: 999px;
+        background: #141a24ef;
+        color: #ffcf69;
+        font-size: clamp(12px, 2vw, 16px);
+        font-weight: 800;
+        letter-spacing: 0.06em;
+        box-shadow: 0 0 14px #ffb62766;
+        pointer-events: none;
+      }
+
+      .combo-counter[hidden] {
+        display: none;
+      }
+
+      .combo-counter:not([hidden]) {
+        animation: combo-pop 0.24s ease-out;
+      }
+
+      .r {
+        z-index: 1;
+        padding: clamp(2px, 0.6vw, 6px);
+      }
+
+      .r span {
+        border: 1px solid #ffd477;
+        border-radius: 24%;
+        background: linear-gradient(145deg, #ffd064, #ffad1b 68%, #e68a0d);
+        font-size: clamp(30px, 5.5vw, 46px);
+        line-height: 1;
+        text-shadow: 0 1px #fff5;
+        box-shadow: 0 4px 0 #a85f10, 0 6px 10px #10172288, inset 0 1px #fff8;
+        animation: robot-bob 2.1s ease-in-out infinite;
+        will-change: translate;
+      }
+
+      .r.bump span {
+        background: linear-gradient(145deg, #ffb08a, #ff6b6b 68%, #df474f);
+        box-shadow: 0 4px 0 #a83439, 0 0 18px #ff6b6bcc;
+      }
+
+      .r.moving span {
+        animation: none;
+      }
+
+      .r::before,
+      .r::after {
+        position: absolute;
+        z-index: 3;
+        pointer-events: none;
+      }
+
+      .r.bump::before {
+        top: -7%;
+        left: 54%;
+        color: #fff3a2;
+        content: "✦";
+        font-size: clamp(20px, 3.5vw, 30px);
+        line-height: 1;
+        text-shadow: 0 0 5px #fff, 0 0 13px #ffb627;
+        animation: spark-pop 0.22s ease-out both;
+      }
+
+      .r::after {
+        top: 48%;
+        left: 46%;
+        width: 11px;
+        height: 11px;
+        content: "";
+        border-radius: 50%;
+        background: #d6d1bc;
+        box-shadow: -8px 4px 0 -2px #c7c0a9, 7px -5px 0 -3px #f1e7c7;
+        opacity: 0;
+      }
+
+      .r.dusting::after {
+        animation: dust-trail 0.34s ease-out both;
+      }
+
+      .r.hint span {
+        outline: 4px solid #5cffb0;
+        outline-offset: -2px;
+      }
+
+      .c {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 4px;
+      }
+
+      .c button {
+        min-width: 88px;
+        margin: 6px 2px;
+        border: 1px solid #607494;
+        background: linear-gradient(#4c6288, #344665);
+        box-shadow: 0 3px 0 #23324a;
+        cursor: pointer;
+      }
+
+      .c button:active {
+        transform: translateY(2px);
+        box-shadow: 0 1px 0 #23324a;
+      }
+
+      @keyframes robot-bob {
+        0%, 100% { translate: 0 0; }
+        50% { translate: 0 -3px; }
+      }
+
+      @keyframes dust-trail {
+        0% { opacity: 0.85; transform: translate(0, 0) scale(0.55); }
+        100% { opacity: 0; transform: translate(var(--dust-x, -12px), var(--dust-y, 8px)) scale(2.2); }
+      }
+
+      @keyframes spark-pop {
+        0% { opacity: 0; transform: scale(0.3) rotate(-35deg); }
+        35% { opacity: 1; transform: scale(1.35) rotate(10deg); }
+        100% { opacity: 0; transform: scale(0.8) rotate(35deg); }
+      }
+
+      @keyframes gate-pulse {
+        0%, 100% { filter: brightness(0.82); }
+        50% { filter: brightness(1.35); }
+      }
+
+      @keyframes combo-pop {
+        0% { opacity: 0; transform: scale(0.7); }
+        75% { transform: scale(1.1); }
+        100% { opacity: 1; transform: scale(1); }
+      }
+
+      @media (max-width: 520px) {
+        main {
+          padding: 8px 8px 16px;
+        }
+
+        .warehouse {
+          grid-template-columns: 24px minmax(0, 1fr) 24px;
+          gap: 4px;
+          padding: 7px;
+          border-radius: 15px;
+        }
+
+        .rack {
+          gap: 4px;
+          padding: 3px;
+        }
+
+        .rack .shelf {
+          flex-basis: 4px;
+        }
+
+        .floor {
+          padding: 12px 0;
+        }
+
+        .c {
+          gap: 3px;
+        }
+
+        .c button {
+          min-width: 74px;
+          padding: 9px 10px;
+          font-size: 14px;
+        }
+
+        .combo-counter {
+          top: 7px;
+          right: 7px;
+          padding: 5px 8px;
+        }
+      }
     </style>
   </head>
   <body>
     <main>
       <h1>ROBOT RUSH</h1>
       <p id="m" role="status" aria-live="polite"></p>
-      <div id="b" aria-label="Robot Rush game board"></div>
+      <div class="warehouse">
+        <div class="rack rack-left" aria-hidden="true">
+          <span class="shelf"></span><span class="crate"></span><span class="shelf"></span><span class="crate"></span><span class="shelf"></span>
+        </div>
+        <div class="floor">
+          <div class="board-stage">
+            <span class="exit-gate gate-top" aria-hidden="true"></span>
+            <span class="exit-gate gate-right" aria-hidden="true"></span>
+            <span class="exit-gate gate-bottom" aria-hidden="true"></span>
+            <span class="exit-gate gate-left" aria-hidden="true"></span>
+            <div id="b" aria-label="Robot Rush game board"></div>
+            <div id="combo" class="combo-counter" aria-live="polite" hidden></div>
+          </div>
+        </div>
+        <div class="rack rack-right" aria-hidden="true">
+          <span class="crate"></span><span class="shelf"></span><span class="crate"></span><span class="shelf"></span><span class="crate"></span>
+        </div>
+      </div>
       <div class="c">
         <button id="un" type="button">Undo</button>
         <button id="re" type="button">Restart</button>
         <button id="hi" type="button">Hint</button>
         <button id="nx" type="button" hidden>Next level</button>
       </div>
-      <p>Tap a robot to drive it. A robot it bumps drives off, then the first one carries on. Clear the floor.</p>
+      <p>Tap a robot to drive it. When it bumps another robot, that robot drives first; then the original continues. Clear the floor.</p>
     </main>
     <script>
       const LEVELS = [
         [4, 1, [[2, 0], [6, 0], [10, 0]]],
-        [4, 1, [[0, 0], [4, 0], [7, 3], [15, 0]]],
-        [4, 2, [[1, 2], [3, 3], [8, 3], [10, 2], [11, 3]]],
-        [5, 2, [[0, 0], [6, 1], [11, 0], [12, 3], [14, 3], [19, 0]]],
-        [5, 2, [[0, 2], [1, 2], [2, 3], [4, 3], [16, 2], [19, 0], [21, 3]]],
-        [5, 3, [[2, 1], [3, 2], [10, 0], [11, 0], [12, 3], [16, 2], [20, 0], [23, 3]]],
-        [5, 3, [[0, 3], [1, 2], [7, 3], [15, 1], [16, 2], [17, 2], [20, 0], [21, 1], [24, 0]]],
-        [6, 3, [[6, 1], [7, 2], [13, 2], [14, 1], [17, 2], [19, 2], [26, 0], [30, 0], [34, 3], [35, 2]]],
-        [6, 3, [[1, 2], [2, 3], [5, 1], [11, 0], [16, 2], [17, 1], [19, 1], [21, 2], [27, 1], [34, 1], [35, 0]]],
-        [6, 4, [[2, 0], [4, 1], [8, 0], [9, 3], [15, 0], [16, 0], [18, 0], [19, 1], [21, 1], [22, 0], [24, 3], [26, 3]]]
+        [4, 1, [[3, 2], [7, 2], [11, 2], [15, 2]]],
+        [4, 2, [[0, 0], [4, 0], [8, 0], [3, 2], [7, 2], [11, 2]]],
+        [5, 2, [[1, 2], [6, 2], [11, 2], [16, 2], [3, 0], [8, 0], [13, 0], [18, 0]]],
+        [5, 2, [[5, 1], [6, 1], [7, 1], [8, 1], [15, 3], [16, 3], [17, 3], [18, 3]]],
+        [5, 2, [[0, 1], [1, 1], [2, 1], [3, 1], [4, 1], [20, 3], [21, 3], [22, 3], [23, 3], [24, 3]]],
+        [5, 2, [[0, 2], [5, 2], [10, 2], [15, 2], [4, 0], [9, 0], [14, 0], [19, 0]]],
+        [6, 3, [[6, 1], [7, 1], [8, 1], [9, 1], [12, 1], [13, 1], [14, 1], [15, 1], [24, 1], [25, 1], [26, 1], [27, 1]]],
+        [6, 2, [[2, 0], [8, 0], [14, 0], [20, 0], [26, 0], [5, 2], [11, 2], [17, 2], [23, 2], [29, 2]]],
+        [6, 3, [[0, 1], [1, 1], [2, 1], [3, 1], [4, 1], [5, 1], [12, 3], [13, 3], [14, 3], [15, 3], [16, 3], [17, 3], [30, 1], [31, 1], [32, 1], [33, 1], [34, 1], [35, 1]]]
       ];
       const $ = id => document.getElementById(id);
       const D = [[0, -1], [1, 0], [0, 1], [-1, 0]];
@@ -111,30 +443,35 @@
 
       function tap(state, id) {
         const s = state.map(r => ({ ...r }));
-        const done = new Set();
+        const driven = new Set([id]);
         const ev = [];
         const find = p => s.find(r => r.p == p);
 
         function drive(r) {
-          done.add(r.id);
-          for (let again = 0; again < 2; again++) {
-            let t;
-            while (true) {
-              const x = r.p % n + D[r.d][0];
-              const y = (r.p / n | 0) + D[r.d][1];
-              if (x < 0 || y < 0 || x >= n || y >= n) {
-                s.splice(s.indexOf(r), 1);
-                ev.push({ id: r.id, out: r.d });
-                return;
-              }
-              t = find(y * n + x);
-              if (t) break;
+          while (true) {
+            const x = r.p % n + D[r.d][0];
+            const y = (r.p / n | 0) + D[r.d][1];
+            if (x < 0 || y < 0 || x >= n || y >= n) {
+              s.splice(s.indexOf(r), 1);
+              ev.push({ id: r.id, out: r.d });
+              return true;
+            }
+            const t = find(y * n + x);
+            if (!t) {
               r.p = y * n + x;
               ev.push({ id: r.id, p: r.p });
+              continue;
+            }
+            if (driven.has(t.id)) {
+              ev.push({ id: r.id, blocked: t.id });
+              return false;
             }
             ev.push({ id: t.id, bump: 1 });
-            if (again || done.has(t.id)) return;
-            drive(t);
+            driven.add(t.id);
+            if (!drive(t)) {
+              ev.push({ id: r.id, blocked: t.id });
+              return false;
+            }
           }
         }
 
@@ -142,16 +479,52 @@
         return { s, ev };
       }
 
-      function solve(state, k, seen = new Map()) {
-        if (!state.length) return true;
-        const key = state.map(r => r.p + '.' + r.d).sort().join();
-        if (!k || seen.get(key) >= k) return false;
-        seen.set(key, k);
-        for (const r of state) {
-          if (solve(tap(state, r.id).s, k - 1, seen)) return r.id;
-        }
-        return false;
+      function stateKey(state) {
+        return state.map(r => r.id + '.' + r.p + '.' + r.d).sort().join(',');
       }
+
+      function findSolution(state, maxTaps) {
+        const failed = new Set();
+
+        function search(current, remaining, path) {
+          if (!current.length) return path;
+          if (!remaining) return null;
+          const key = stateKey(current) + '|' + remaining;
+          if (failed.has(key)) return null;
+          for (const r of current) {
+            const next = tap(current, r.id).s;
+            const solution = search(next, remaining - 1, [...path, r.id]);
+            if (solution) return solution;
+          }
+          failed.add(key);
+          return null;
+        }
+
+        return search(state, maxTaps, []);
+      }
+
+      function minimumTaps(state) {
+        if (!state.length) return 0;
+        for (let limit = 1; limit <= state.length; limit++) {
+          const solution = findSolution(state, limit);
+          if (solution) return solution.length;
+        }
+        return null;
+      }
+
+      const LEVEL_MINIMUMS = LEVELS.map(([size, tapLimit, positions], index) => {
+        n = size;
+        const start = positions.map(([p, d], id) => ({ id, p, d }));
+        const minimum = minimumTaps(start);
+        if (index > 0 && tapLimit >= start.length) {
+          throw new Error('Level ' + (index + 1) + ' tap limit must be below its robot count.');
+        }
+        if (minimum === null || minimum > tapLimit) {
+          throw new Error('Level ' + (index + 1) + ' cannot be cleared within its tap limit.');
+        }
+        console.info('Robot Rush level ' + (index + 1) + ': minimum ' + minimum + ' tap(s), limit ' + tapLimit);
+        return minimum;
+      });
 
       function beep(i) {
         audio = audio || new (window.AudioContext || window.webkitAudioContext)();
@@ -173,6 +546,8 @@
 
       function draw() {
         $('b').innerHTML = '';
+        $('b').style.setProperty('--board-size', n);
+        $('combo').hidden = true;
         els = {};
         bots.forEach(r => {
           const e = document.createElement('button');
@@ -207,6 +582,17 @@
 
       const wait = ms => new Promise(f => setTimeout(f, ms));
 
+      function trail(e, id) {
+        const robot = bots.find(r => r.id === id);
+        if (!robot) return;
+        e.classList.add('moving');
+        e.style.setProperty('--dust-x', -D[robot.d][0] * 16 + 'px');
+        e.style.setProperty('--dust-y', -D[robot.d][1] * 16 + 'px');
+        e.classList.remove('dusting');
+        void e.offsetWidth;
+        e.classList.add('dusting');
+      }
+
       async function go(id) {
         if (busy || !taps) return;
         busy = true;
@@ -214,23 +600,41 @@
         hist.push({ bots, taps });
         const res = tap(bots, id);
         let combo = 0;
+        els[id].classList.add('moving');
         for (const v of res.ev) {
           const e = els[v.id];
           if (v.bump) {
+            e.classList.add('moving');
             beep(combo++);
             e.classList.add('bump');
+            $('combo').hidden = false;
+            $('combo').textContent = 'COMBO ×' + combo;
             $('m').textContent = 'Combo x' + combo;
           }
-          if (v.p !== undefined) place(e, v.p);
+          if (v.blocked !== undefined) {
+            e.classList.add('moving');
+            e.classList.add('bump');
+            $('m').textContent = 'Blocked: a robot can only be driven once per tap.';
+          }
+          if (v.p !== undefined) {
+            trail(e, v.id);
+            place(e, v.p);
+          }
           if (v.out !== undefined) {
+            trail(e, v.id);
             beep(combo++);
             e.style.left = parseFloat(e.style.left) + D[v.out][0] * 100 + '%';
             e.style.top = parseFloat(e.style.top) + D[v.out][1] * 100 + '%';
           }
-          await wait(110);
+          await wait(v.bump ? 230 : 110);
           if (me != run) return;
-          if (v.bump) e.classList.remove('bump');
+          if (v.bump || v.blocked !== undefined) e.classList.remove('bump');
         }
+        Object.values(els).forEach(e => {
+          e.classList.remove('moving', 'dusting', 'bump');
+          e.style.removeProperty('--dust-x');
+          e.style.removeProperty('--dust-y');
+        });
         bots = res.s;
         taps--;
         busy = false;
@@ -246,9 +650,9 @@
       $('nx').onclick = () => load((lv + 1) % LEVELS.length);
       $('hi').onclick = () => {
         if (busy || !taps || !bots.length) return;
-        const id = solve(bots, taps);
-        if (id === false) $('m').textContent = 'No solution from here. Try Undo.';
-        else els[id].classList.add('hint');
+        const solution = findSolution(bots, taps);
+        if (!solution) $('m').textContent = 'No solution from here. Try Undo.';
+        else els[solution[0]].classList.add('hint');
       };
       load(0);
     </script>
